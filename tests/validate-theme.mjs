@@ -1,5 +1,5 @@
 import gallery from '../assets/js/core/preview-gallery.js';
-import github from '../assets/js/core/github-releases.js';
+import modrinth from '../assets/js/core/modrinth-releases.js';
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,19 +50,13 @@ for(const item of CONFIG_FILES){
   assert(generated.sha256===hash,`SHA-256 mismatch for ${item.id}`);
 }
 assert(releases && Array.isArray(releases.releases), 'Generated release bundle missing');
-assert(releases.schemaVersion === 2 && releases.provider === 'github', 'Snapshot must use public GitHub release data');
-assert(releases.repository.toLowerCase() === github.repository(site.releases).toLowerCase(), 'Snapshot belongs to another repository; refresh it');
-for(const release of releases.releases){
-  assert(release.draft === false, 'Draft release must never be bundled');
-  assert(typeof release.published_at === 'string', 'Missing GitHub publication timestamp');
-  assert(!('changelogHtml' in release), 'Do not trust pre-rendered HTML from release data');
-}
-const normalizedReleases = github.normalizeReleases(releases.releases, site.releases);
-for(const release of normalizedReleases.releases){
-  for(const file of [release.paper,release.velocity]){
-    if(!file.exists) continue;
-    assert(file.path.startsWith('https://github.com/'), 'Download must point to a public GitHub asset');
-    assert(!file.sha256 || /^[a-f0-9]{64}$/.test(file.sha256), 'Invalid SHA-256 supplied by GitHub');
+assert(releases.schemaVersion === 1 && releases.provider === 'modrinth', 'Expected Modrinth snapshot');
+assert(releases.project === site.releases.project, 'Incorrect project');
+assert(site.links.modrinth === modrinth.projectURL(site.releases), 'Project links must agree');
+assert(JSON.stringify(modrinth.makeSnapshot(releases.releases,site.releases,releases.generatedAt))===JSON.stringify(releases),'Unexpected release metadata');
+for(const release of modrinth.normalizeReleases(releases.releases,site.releases).releases){
+  for(const file of [release.paper].filter(Boolean)){
+    assert(file.path.startsWith(site.links.modrinth+'/version/'), 'Expected a Modrinth version page');
   }
 }
 for(const article of docs.articles){
@@ -83,15 +77,12 @@ for(const image of gallery.normalizeSlides(site.assets?.[previewKey])) {
 }
 
 const index=readFileSync(resolve(root,'index.html'),'utf8');
-assert(index.includes('<div id="app-root"></div>'),'index.html is not a theme shell');
-// Generated search metadata is validated above; product prose must still remain out of the authored shell.
-const authoredShell=index.replace(/<!-- COREX_SEO_START -->[\s\S]*?<!-- COREX_SEO_END -->/g,'');
-assert(!authoredShell.includes(site.brand.description), 'Product copy leaked outside generated search metadata');
+assert(index.includes('<div id="app-root">') && index.includes('id="hero-title"'),'Missing statically rendered homepage');
 assert(index.includes('assets/js/data/landing-content.js'),'index.html does not load landing-content.js');
 assert(index.includes('assets/js/data/docs-content.js'),'index.html does not load docs-content.js');
 assert(index.includes('assets/js/generated/config-files.js'),'index.html does not load generated config bundle');
 assert(index.includes('assets/js/generated/releases.js'),'index.html does not load release fallback');
-assert(index.includes('assets/js/core/github-releases.js'),'index.html does not load public GitHub provider');
+assert(index.includes('assets/js/core/modrinth-releases.js'),'index.html does not load public Modrinth provider');
 assert(index.includes('assets/js/core/releases-core.js'),'index.html does not load safe release formatter');
 
 console.log(`Theme validation passed: ${docs.articles.length} articles, ${CONFIG_FILES.length} synchronized config sources, ${releases.releases.length} releases.`);
@@ -136,4 +127,4 @@ function validateEditorial(value) {
 }
 validateEditorial(landing);
 validateEditorial(docs);
-assert(site.releases.assetNames.velocity?.length === 0, 'Paper-only products must disable Velocity asset matching');
+assert(releases.releases.every(r=>r.loaders.includes('paper')), 'Expected Paper releases');

@@ -38,7 +38,7 @@
     var body = (lines || []).map(function (line) {
       var cls = accentSupported && line.accent ? ' class="accent"' : '';
       return '<span' + cls + '>' + E(typeof line === 'string' ? line : line.text) + '</span>';
-    }).join('');
+    }).join(' ');
     return '<h1' + (id ? ' id="' + E(id) + '"' : '') + '>' + body + '</h1>';
   }
   function h2Lines(lines, id) {
@@ -77,7 +77,6 @@
       '</div></section>';
   }
 
-  /** Render declared integrations with readable labels when mobile hides line breaks. */
   function renderCompatibility(s) {
     return '<div class="compatibility-strip"><div class="container compatibility-inner"><p>' + s.labelLines.map(E).join(' <br>') + '</p><div class="integrations">' +
       s.items.map(function (item) { return '<span class="integration">' + icon(item.icon) + E(item.label) + '</span>'; }).join('') +
@@ -89,7 +88,7 @@
       return '<article class="feature-card reveal"><div class="feature-icon">' + icon(c.icon) + '</div><h3>' + E(c.title) + '</h3><p>' + E(c.text) + '</p>' + textLink(c.link) + '</article>';
     }).join('');
     return '<section class="section container" id="' + E(s.id) + '" aria-labelledby="features-title"><div class="section-heading reveal"><div><p class="eyebrow"><span class="section-number">' + E(s.number) + '</span>' + E(s.eyebrow) + '</p>' + h2Lines(s.title,'features-title') + '</div><p>' + E(s.description) + '</p></div>' +
-      '<div class="feature-grid">' + cards + '</div><div class="features-bottom reveal"><p><strong>' + E(s.bottom.strong) + '</strong> ' + E(s.bottom.text) + '</p>' + textLink(s.bottom.link) + '</div></section>';
+      '<div class="feature-grid">' + cards + '</div>'+showcaseLinks()+'<div class="features-bottom reveal"><p><strong>' + E(s.bottom.strong) + '</strong> ' + E(s.bottom.text) + '</p>' + textLink(s.bottom.link) + '</div></section>';
   }
 
   function topology(t) {
@@ -135,9 +134,30 @@
     return '<section class="container final-cta reveal"><div>' + h2Lines(s.title) + '<p>' + E(s.description) + '</p></div><div class="hero-ctas">' + s.actions.map(action).join('') + '</div></section>';
   }
 
+  function showcaseLinks() {
+    var s=content.showcase;
+    if(!s)return '';
+    var links=s.features.map(function(f){
+      return '<a href="features/'+E(f.slug)+'/">'+E(f.title)+'</a>';
+    }).join('');
+    return '<nav class="showcase-links demo-links" aria-label="Feature demonstrations">'+links+'</nav>';
+  }
+  function charts() {
+    var s=content.showcase;
+    if(!s)return '';
+    return '<section class="container showcase" aria-labelledby="usage"><p class="eyebrow">bStats</p><h2 id="usage">' + E(site.brand.product) + ' across Minecraft servers</h2><div class="chart-grid">'+
+      ['paper'].map(function(id){
+        var label='Paper / Purpur',url=E(s.charts+id+'-chart.svg');
+        return '<div class="chart-panel"><div class="chart-actions"><a href="'+url+'" rel="noreferrer">'+label+' · View full chart</a>'+
+          '<button type="button" class="button small" aria-controls="chart-'+id+'" aria-expanded="false" hidden>Enlarge</button></div>'+
+          '<div class="chart-scroll" id="chart-'+id+'" role="region" aria-label="'+label+' bStats history">'+
+          '<img data-chart="'+url+'" width="980" height="390" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="'+label+' server and player activity reported to bStats"></div>'+
+          '<p class="chart-help" hidden>Swipe or use the arrow keys to explore the chart.</p></div>';
+      }).join('')+'</div></section>';
+  }
   function renderLanding() {
     var renderers={hero:renderHero,compatibility:renderCompatibility,features:renderFeatures,setup:renderSetup,bridges:renderBridges,docsPromo:renderDocsPromo,faq:renderFaq,finalCta:renderFinalCta};
-    var sections=content.order.map(function(key){return renderers[key](content[key]);}).join('');
+    var sections=content.order.map(function(key){return renderers[key](content[key])+(key==='compatibility'?charts():'');}).join('');
     return '<div id="landing-view"><main id="landing-main" tabindex="-1">' + sections + '</main>' + renderFooter() + '</div>';
   }
 
@@ -149,12 +169,11 @@
   }
 
   // Build wiki navigation, article tools and the documentation-scope/privacy controls.
-  /** Render wiki navigation with product-owned scope, privacy and troubleshooting routes. */
   function renderDocsShell() {
     var d=ui.docs;
     return '<div id="docs-view" hidden><div class="docs-mobilebar"><button data-sidebar-toggle aria-controls="docs-sidebar" aria-expanded="false">' + icon('list') + E(d.mobileMenu) + '</button><button data-search-open aria-label="' + E(d.mobileSearch) + '">' + icon('search') + E(d.mobileSearch) + '</button></div><div class="docs-layout">' +
       '<aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation"><div class="sidebar-top"><div class="sidebar-title"><span>' + icon('book') + E(d.sidebarTitle) + '</span><button class="icon-button sidebar-close" data-sidebar-close aria-label="Close documentation menu">' + icon('close') + '</button></div><button class="sidebar-search" data-search-open>' + icon('search') + E(d.sidebarSearch) + '<kbd>Ctrl K</kbd></button><div class="docs-mode-tabs"><a href="#/docs/overview" data-doc-mode="overview">' + E(d.overviewTab) + '</a><a href="#/docs/instructions" data-doc-mode="instructions">' + E(d.instructionsTab) + '</a></div></div><nav class="sidebar-scroll" id="sidebar-tree" aria-label="Article navigation"></nav><a class="sidebar-bottom" href="#/docs/' + E(window.COREX_DOCS.navigation.scope) + '">' + icon('file') + E(d.sidebarBottom) + icon('arrow') + '</a></aside>' +
-      '<main class="docs-main" id="docs-main" tabindex="-1"><nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav><header class="article-header"><div class="article-kicker" id="article-kicker"></div><h1 id="article-title" tabindex="-1"></h1><p class="article-description" id="article-description"></p><div class="article-tools" id="article-tools"></div></header><details class="mobile-toc" id="mobile-toc"><summary>' + icon('list') + E(d.onThisPage) + icon('chevron') + '</summary><nav class="toc-links" id="mobile-toc-links" aria-label="' + E(d.onThisPage) + '"></nav></details><div id="article-body"></div><nav class="article-pagination" id="article-pagination" aria-label="Previous and next articles"></nav><p class="docs-bottom-note"><span data-product-name></span> ' + E(d.bottomNote) + ' · <a href="#/docs/' + E(window.COREX_DOCS.navigation.scope) + '">' + E(d.scope) + '</a> · ' + legalLink() + '</p></main>' +
+      '<main class="docs-main" id="docs-main" tabindex="-1"><nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav><header class="article-header"><div class="article-kicker" id="article-kicker"></div><div id="article-title" tabindex="-1"></div><p class="article-description" id="article-description"></p><div class="article-tools" id="article-tools"></div></header><details class="mobile-toc" id="mobile-toc"><summary>' + icon('list') + E(d.onThisPage) + icon('chevron') + '</summary><nav class="toc-links" id="mobile-toc-links" aria-label="' + E(d.onThisPage) + '"></nav></details><div id="article-body"></div><nav class="article-pagination" id="article-pagination" aria-label="Previous and next articles"></nav><p class="docs-bottom-note"><span data-product-name></span> ' + E(d.bottomNote) + ' · <a href="#/docs/' + E(window.COREX_DOCS.navigation.scope) + '">' + E(d.scope) + '</a> · ' + legalLink() + '</p></main>' +
       '<aside class="toc-rail" aria-label="' + E(d.onThisPage) + '"><p class="toc-heading">' + icon('list') + E(d.onThisPage) + '</p><nav class="toc-links" id="toc-links"></nav><div class="toc-help"><p>' + E(d.helpText).replace(/\n/g,'<br>') + '</p><a href="#/docs/' + E(window.COREX_DOCS.navigation.troubleshooting) + '">' + icon('help') + E(d.troubleshooting) + '</a><a data-link="issues" href="' + E(site.links.issues) + '" target="_blank" rel="noopener noreferrer">' + icon('github') + E(d.reportIssue) + icon('external') + '</a><a href="reference.html">' + icon('book') + E(d.fullReference) + '</a></div></aside></div></div>';
   }
 
@@ -168,8 +187,33 @@
     return '<dialog id="search-dialog" aria-labelledby="search-title"><h2 id="search-title" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">' + E(s.title) + '</h2><div class="search-top">' + icon('search') + '<input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="' + E(s.placeholder) + '" aria-label="' + E(s.ariaLabel) + '" aria-controls="search-results"><button class="icon-button" id="search-close" aria-label="' + E(s.close) + '">' + icon('close') + '</button></div><div class="search-body" id="search-results" aria-live="polite"></div><div class="search-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> ' + E(s.navigate) + '</span><span><kbd>↵</kbd> ' + E(s.open) + '</span><span><kbd>Esc</kbd> ' + E(s.escape) + '</span><span>' + E(s.local) + '</span></div></dialog>';
   }
 
+  window.COREX_RENDERER={icon:icon,header:renderHeader,landing:renderLanding,footer:renderFooter};
+  if(typeof document==='undefined')return;
   var root=document.getElementById('app-root');
-  root.innerHTML='<a href="#content" class="skip-link" data-skip>' + E(ui.skipToContent) + '</a>' + renderHeader() + renderLanding() + renderDocsShell() + renderReleasesShell() + '<button class="sidebar-overlay" id="sidebar-overlay" data-sidebar-close aria-label="Close documentation menu" tabindex="-1"></button>' + renderSearch() + '<div class="toast" id="toast" role="status" aria-live="polite"></div>';
+  var feature=root.querySelector('[data-feature-page]');
+  var landingHTML=feature?'<div id="landing-view">'+feature.outerHTML+renderFooter()+'</div>':
+    (document.body.dataset.route?'<div id="landing-view" hidden></div>':renderLanding());
+  root.innerHTML='<a href="#content" class="skip-link" data-skip>' + E(ui.skipToContent) + '</a>' + renderHeader() + landingHTML + renderDocsShell() + renderReleasesShell() + '<button class="sidebar-overlay" id="sidebar-overlay" data-sidebar-close aria-label="Close documentation menu" tabindex="-1"></button>' + renderSearch() + '<div class="toast" id="toast" role="status" aria-live="polite"></div>';
   root.querySelectorAll('[data-product-name]').forEach(function(el){el.textContent=site.brand.product;});
-  window.COREX_RENDERER={icon:icon};
+  if(/^https?:$/.test(location.protocol)){
+    root.querySelectorAll('[data-chart]').forEach(function(img){
+      var panel=img.closest('.chart-panel'),box=img.parentElement,button=panel.querySelector('button');
+      var hint=panel.querySelector('.chart-help');
+      img.addEventListener('load',function(){button.hidden=false;});
+      img.addEventListener('error',function(){img.hidden=true;button.hidden=true;});
+      button.addEventListener('click',function(){
+        var open=box.classList.toggle('enlarged');
+        button.textContent=open?'Fit chart':'Enlarge';
+        button.setAttribute('aria-expanded',String(open));
+        hint.hidden=!open;
+        box.tabIndex=open?0:-1;
+        if(open){box.focus({preventScroll:true});box.scrollTo({left:box.scrollWidth,behavior:'instant'});}
+      });
+      img.src=img.dataset.chart;
+    });
+  }else{
+    root.querySelectorAll('[data-chart]').forEach(function(img){img.closest('section').hidden=true;});
+    root.querySelectorAll('a[href^="features/"]').forEach(function(a){var entry=content.showcase && content.showcase.features.find(function(f){return a.getAttribute('href')==='features/'+f.slug+'/';});
+      a.setAttribute('href',entry?'#/docs/'+entry.docs[0]:'#/features');});
+  }
 }());

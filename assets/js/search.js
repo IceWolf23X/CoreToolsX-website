@@ -50,7 +50,7 @@
       html+='<a class="search-result'+(i===0?' is-selected':'')+'" href="#/docs/'+item.id+(item.anchor?'~'+item.anchor:'')+'"><div class="search-result-top">'+icon(a?a.icon:'file')+'<span>'+highlight(item.title,query)+'</span><span class="search-result-group">'+E(groups.get(item.group)||'Reference')+'</span></div>'+
         (item.section?'<div class="result-section">'+E(item.section)+'</div>':'')+'<p>'+highlight(item.excerpt||a.description||'',query)+'</p></a>';
     });
-    results.innerHTML=html;results.scrollTop=0;
+    results.innerHTML=html;U.publicLinks(results);results.scrollTop=0;
   }
   function close(){
     clearTimeout(timer);

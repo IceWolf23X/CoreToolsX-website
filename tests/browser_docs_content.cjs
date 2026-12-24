@@ -10,8 +10,7 @@ const { expect } = require('playwright/test');
 /** Verify logo, navigation, docs/config rendering, search, responsive layouts and independent reference. */
 async function run() {
   const root = path.resolve(process.argv[2] || path.join(__dirname, '..'));
-  const captures = process.argv[3] ? path.resolve(process.argv[3]) : null;
-  const index = pathToFileURL(path.join(root, 'index.html')).href;
+  const captures = process.argv[3] && process.argv[3] !== '--embedded' ? path.resolve(process.argv[3]) : null;
   const browser = await chromium.launch({ headless: true });
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', offline: true });
@@ -21,7 +20,30 @@ async function run() {
     const page = await context.newPage();
     // Collect uncaught runtime failures throughout both entrypoints.
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(index);
+    // Managed Chromium may block file navigation. Exercise the same offline
+    // scripts on a blank document without serving them over HTTP in that case.
+    async function openLocal(filename) {
+      if (!process.argv.includes('--embedded')) {
+        await page.goto(pathToFileURL(path.join(root, filename)).href);
+        return;
+      }
+      await page.goto('about:blank');
+      const read = file => fs.readFile(path.join(root, file), 'utf8');
+      let html = await read(filename);
+      const scripts = [...html.matchAll(/<script src="([^"]+)"[^>]*><\/script>/g)];
+      for (const [tag, file] of html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g))
+      {
+        const css = await read(file);
+        html = html.replace(tag, () => '<style>' + css + '</style>');
+      }
+      for (const [tag] of scripts) html = html.replace(tag, '');
+      const logo = html.match(/id="site-favicon"[^>]+href="([^"]+)"/)[1];
+      const localImage = 'data:image/png;base64,' + (await fs.readFile(path.join(root,logo))).toString('base64');
+      await page.setContent(html.replaceAll(logo,localImage));
+      for (const [,file] of scripts)
+        await page.addScriptTag({ content: (await read(file)).replaceAll(logo,localImage) });
+    }
+    await openLocal('index.html');
     await expect(page.locator('#landing-view')).toBeVisible();
     const data = await page.evaluate(() => ({ product: window.COREX_SITE.brand.product, logo: window.COREX_SITE.brand.logo, official: window.COREX_SITE.links.official, count: window.COREX_DOCS.meta.articleCount, configCount: Object.keys(window.COREX_CONFIG_FILES.files).length, articles: window.COREX_DOCS.articles.map(a => ({ id: a.id, title: a.title, config: !!a.configFile })), starts: window.COREX_DOCS.hubs.instructionStarts || [] }));
     assert.ok((await page.title()).includes(data.product));
@@ -98,7 +120,7 @@ async function run() {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await navigate(configArticle.id);
     if (captures) await page.screenshot({ path: path.join(captures, data.product + '-config.png'), fullPage: true });
-    await page.goto(pathToFileURL(path.join(root, 'reference.html')).href);
+    await openLocal('reference.html');
     await expect(page.locator('.reference-article')).toHaveCount(data.count);
     await expect(page.locator('.config-synced-file')).toHaveCount(data.configCount);
     assert.deepEqual(await page.locator('.reference-article').evaluateAll(nodes => nodes.map(n => n.dataset.articleId)), data.articles.map(a => a.id));

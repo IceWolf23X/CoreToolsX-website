@@ -9,3 +9,15 @@
 /* JS-driven full reference page. */
 .reference-header .header-inner{justify-content:space-between}.reference-title{padding:42px 0 28px;border-bottom:1px solid var(--line);margin-bottom:26px}.reference-title h1{font-size:clamp(38px,4vw,64px);margin:.25em 0}.reference-title>p:last-child{color:var(--muted);max-width:65ch}.reference-article{padding:42px 0;border-bottom:1px solid var(--line)}.reference-article-head{margin-bottom:24px}.reference-article-head h2{font-size:clamp(26px,2.1vw,38px);margin:8px 0 10px}.reference-article-head>p{color:var(--muted);max-width:72ch}.reference-article-body{font-size:14px}.reference-article-body>h1:first-child{display:none}
 .static-reference.prose{width:min(1000px,calc(100% - 38px));margin:0 auto;padding-bottom:80px;box-sizing:border-box}
+
+/* Keep long examples and synchronized defaults scrollable within the article. */
+@media screen {
+  .prose pre {max-width:100%; overflow:auto; scrollbar-width:thin;}
+  .prose pre:not(.code-block pre) {padding:1rem; border:1px solid var(--line); border-radius:9px; background:var(--code-bg); color:var(--code-ink); font:12px/1.75 var(--mono);}
+  .prose .table-scroll:focus-visible, .prose pre:focus-visible {outline:2px solid var(--accent);}
+}
+@media(max-width:420px) {
+  .reference-header .header-inner {gap:4px;}
+  .reference-header .brand {font-size:14px;gap:4px;}
+  .reference-header .header-actions .button {padding:7px; font-size:11px;}
+}

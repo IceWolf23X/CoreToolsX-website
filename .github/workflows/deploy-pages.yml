@@ -13,7 +13,7 @@ on:
   # A bot GITHUB_TOKEN push does not trigger another push workflow.
   # These trusted workflows commit generated files; deploy current main after they finish.
   workflow_run:
-    workflows: [Sync plugin configuration defaults, Refresh GitHub release snapshot]
+    workflows: [Sync plugin configuration defaults, Refresh Modrinth release snapshot]
     types: [completed]
 
 permissions:

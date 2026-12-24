@@ -2,6 +2,11 @@
 (function () {
   'use strict';
   var cfg = window.COREX_SITE || {};
+  if (document.documentElement.hasAttribute('data-nested')) {
+    var base=new URL('../../',document.currentScript.src);
+    cfg.brand.logo=new URL(cfg.brand.logo,base).href;
+    cfg.brand.favicon=new URL(cfg.brand.favicon,base).href;
+  }
   var themeCfg = cfg.theme || {};
   var brand = cfg.brand || {};
   var tokenMap = {
@@ -31,12 +36,5 @@
   if (!staticMeta && meta && brand.description) meta.content = brand.description;
   var favicon = document.getElementById('site-favicon');
   if (favicon && brand.favicon) favicon.href = brand.favicon;
-  // Keep the production domain in site-config.js instead of repeating it in HTML shells.
-  if (cfg.links && cfg.links.official && !document.querySelector('link[rel="canonical"]')) {
-    var canonical = document.createElement('link');
-    canonical.rel = 'canonical';
-    canonical.href = cfg.links.official.replace(/\/?$/, '/') + (location.pathname.endsWith('/reference.html') ? 'reference.html' : '');
-    document.head.appendChild(canonical);
-  }
   window.COREX_APPLY_THEME = apply;
 }());

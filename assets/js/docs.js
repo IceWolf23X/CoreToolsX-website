@@ -140,6 +140,8 @@
   }
   // Render the routed article, resolve its config snapshots and highlight the final code blocks.
   function render(id) {
+    var heading=document.getElementById('article-title');
+    if(heading.tagName!=='H1')heading.outerHTML='<h1 id="article-title" tabindex="-1"></h1>';
     current=id;sidebar(id);
     if(id==='overview'||id==='instructions'){renderHub(id);return;}
     var a=articles.get(id);

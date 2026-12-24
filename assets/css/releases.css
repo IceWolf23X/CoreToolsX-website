@@ -3,7 +3,7 @@
 @media(max-width:900px){.releases-page{padding-top:48px}.release-layout{grid-template-columns:1fr;gap:28px}.release-list{position:static;display:flex;overflow:auto;gap:6px}.release-list-title{display:none}.release-list-item{min-width:max-content}.release-files{grid-template-columns:1fr}}
 @media(max-width:560px){.releases-page{padding-top:36px;padding-bottom:64px}.release-hero{margin-bottom:32px}.release-file-actions{align-items:stretch;flex-direction:column}.release-file-actions .button{margin-left:0}.release-markdown{padding:20px}.release-checksum{font-size:8px}}
 
-/* GitHub metadata/status layer; the landing, gallery and wiki styles are unchanged. */
+/* Modrinth metadata and refresh status. */
 .release-status{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:16px 20px;margin:-20px 0 32px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font-size:12px}
 .release-status p{margin:0}.release-status small{display:block;font-size:10px;margin-top:4px;color:var(--quiet)}
 .release-status-actions{display:flex;flex-wrap:wrap;gap:8px}.release-status .button:disabled{opacity:.55;cursor:wait}
@@ -16,3 +16,4 @@
 .release-table{overflow:auto;max-width:100%;margin-bottom:1em}.release-table table{width:100%;border-collapse:collapse}.release-table th,.release-table td{border:1px solid var(--line);padding:8px 12px;text-align:left}.release-table th{color:var(--ink);background:var(--surface-alt)}
 .release-warning{margin-top:18px;color:var(--muted);font-size:12px}
 @media(max-width:800px){.release-list{position:static;max-height:320px}.release-status{padding:14px;margin-top:0}.release-changelog-title{flex-wrap:wrap}.release-online-note{line-height:1.6}}
+.release-file:only-child{grid-column:1/-1}

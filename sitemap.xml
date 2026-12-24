@@ -1,6 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://wiki-coretoolsx.icewolf23x.dev/</loc></url>
-  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/reference.html</loc></url>
   <url><loc>https://wiki-coretoolsx.icewolf23x.dev/privacy.html</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/overview/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/instructions/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/overview/introduction/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/overview/progression-and-recipes/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/overview/netherite-skins/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/overview/item-safety/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/getting-started/installation/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/getting-started/reload-vs-restart/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/getting-started/resource-pack-addon/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/getting-started/first-validation/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/paper/files/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/paper/config-yml/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/paper/tool-upgrades-yml/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/paper/tool-skins-yml/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/paper/messages-yml/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/reference/command-reference/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/reference/permission-reference/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/reference/troubleshooting-quick-reference/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/reference/faq/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/reference/support-policy/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/docs/reference/source-notes/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/features/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/features/tool-progression/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/features/recipe-costs/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/features/netherite-skins/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/features/inventory-models/</loc></url>
+  <url><loc>https://wiki-coretoolsx.icewolf23x.dev/releases/</loc></url>
 </urlset>

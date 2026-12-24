@@ -58,6 +58,7 @@ jobs:
         run: |
           node tools/sync-plugin-configs.mjs .sync/plugin .
           node tools/build-config-bundle.mjs .
+          node tools/build-sitemap.mjs .
           node --test
           node tests/validate-theme.mjs
 
@@ -73,7 +74,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- synced-configs assets/js/generated/config-files.js
+          git add -- synced-configs assets/js/generated/config-files.js 'docs/*/*/index.html'
           git commit -m "docs: sync plugin configuration defaults"
           git pull --rebase origin "$DEFAULT_BRANCH"
           git push origin "HEAD:$DEFAULT_BRANCH"

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "title": "Privacy & cookies",
-  "updated": "2026-10-08",
+  "updated": "2026-12-24",
   "controller": {
     "name": "Mirica Andrei Valentin",
     "email": "miricaandrei2004@gmail.com"
   },
-  "summary": "This notice explains the technical data, browser storage and external services involved when you use the {{product}} website. There are no site accounts, advertising pixels or audience-analytics scripts in the current website code.",
+  "summary": "Learn how the {{product}} website handles technical data, browser storage, release downloads and third-party services. Find privacy contacts and your rights.",
   "sections": [
     {
       "id": "scope",
@@ -28,7 +28,7 @@
       "id": "releases-external",
       "title": "Release catalog, downloads and external links",
       "paragraphs": [
-        "Opening the Releases view requests public release metadata from the GitHub API. The catalog request does not include GitHub sign-in credentials. Downloading a file connects your browser to GitHub and its download infrastructure; ordinary connection data is involved in those requests.",
+        "On the homepage, the usage chart loads from GitHub Pages as it approaches the viewport. Playing the plugin banner animation requests the GIF from raw.githubusercontent.com. These image requests send technical connection data such as your IP address to GitHub. Opening the Releases view requests public release metadata from the Modrinth API without sign-in credentials. Download links open the selected version on Modrinth. These requests send technical connection data such as your IP address to Modrinth.",
         "Links to GitHub, Modrinth or other external sites open services governed by their own privacy notices. The website does not load those sites' account or marketing pages merely because their links are displayed."
       ]
     },
@@ -64,7 +64,7 @@
       "id": "providers-transfers",
       "title": "Service providers and international processing",
       "paragraphs": [
-        "The services involved are GitHub for hosting, the release API and downloads; Cloudflare for delivery and security; and Gmail if you contact the controller. Modrinth and other linked services are involved when you choose to visit them.",
+        "The services involved are GitHub for hosting and media, Modrinth for the release API and downloads, Cloudflare for delivery and security, and Gmail if you contact the controller. Other linked services are involved when you choose to visit them.",
         "These providers operate internationally, so relevant technical data or correspondence may be processed outside your country or the European Economic Area. Their linked privacy notices describe the applicable transfer arrangements and safeguards. Contact the controller for questions about processing related to this website."
       ]
     },
@@ -94,7 +94,7 @@
     { "label": "Cloudflare privacy policy", "url": "https://www.cloudflare.com/privacypolicy/" },
     { "label": "Google privacy policy", "url": "https://policies.google.com/privacy" },
     { "label": "Modrinth privacy policy", "url": "https://modrinth.com/legal/privacy" },
-    { "label": "GDPR", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng" },
+    { "label": "European Commission — GDPR and EU data protection", "url": "https://commission.europa.eu/law/law-topic/data-protection/data-protection-eu_en" },
     { "label": "Cookie and similar-technology guidance", "url": "https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/9677876" }
   ]
 }

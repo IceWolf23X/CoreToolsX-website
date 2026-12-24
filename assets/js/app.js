@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var U=window.CCX_UTILS,site=window.COREX_SITE,ui=window.COREX_UI,landingContent=window.COREX_LANDING;
+  var hosted=/^https?:$/.test(location.protocol);
+  var pageRoute=document.body.dataset.route||'';
   var homeTitle=document.title;
   var lastView=null,lastID=null,toastTimer=null;
   var landing=document.getElementById('landing-view'),docs=document.getElementById('docs-view'),releases=document.getElementById('releases-view');
@@ -60,7 +62,16 @@
   }
   /** Activate the requested view and restore the static homepage title when returning home. */
   function renderRoute(initial){
-    var r=U.routeParts(location.hash),same=r.view===lastView&&r.id===lastID;
+    var hash=location.hash;
+    if(hosted && hash.startsWith('#/')){
+      var target=U.publicPath(hash);
+      if(!target.startsWith('#') && target!==location.pathname+hash){
+        location.replace(target);return;
+      }
+    }
+    var route=hash.startsWith('#/')?hash:pageRoute;
+    if(pageRoute.startsWith('#/docs/') && /^#[a-z0-9-]+$/.test(hash))route+='~'+hash.slice(1);
+    var r=U.routeParts(route || hash),same=r.view===lastView&&r.id===lastID;
     var isDocs=r.view==='docs',isReleases=r.view==='releases';landing.hidden=isDocs||isReleases;docs.hidden=!isDocs;releases.hidden=!isReleases;document.body.classList.toggle('docs-active',isDocs);
     closeMenu();closeSidebar(false);
     if(window.COREX_PREVIEW)window.COREX_PREVIEW.setActive(!isDocs&&!isReleases);
@@ -68,13 +79,20 @@
     if(isReleases&&(!same||initial))window.COREX_RELEASES_UI.render(r.id);
     if(!isDocs&&!isReleases)document.title=homeTitle;
     document.querySelectorAll('[data-nav]').forEach(function(a){
-      var active=a.dataset.nav===(isDocs?'docs':(isReleases?'releases':r.anchor));
+      var active=a.dataset.nav===(isDocs?'docs':(isReleases?'releases':(document.querySelector('[data-feature-page]')?'features':r.anchor)));
       a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
+    U.publicLinks(document);
+    if(pageRoute && isDocs && r.id!=='not-found')document.title=homeTitle;
     lastView=r.view;lastID=r.id;scrollRoute(r,initial);
     if(isDocs&&!same&&!initial)document.getElementById('article-title').focus({preventScroll:true});
   }
-  function navigate(hash){if(location.hash===hash)renderRoute(false);else location.hash=hash;}
+  function navigate(hash){
+    if(hosted && hash.startsWith('#/'))return location.assign(U.publicPath(hash));
+    if(hosted && hash.startsWith(U.siteRoot+'docs/'))return location.assign(hash);
+    if(location.hash===hash)renderRoute(false);
+    else location.hash=hash;
+  }
   window.CCX={navigate:navigate,notify:notify,closeSidebar:closeSidebar,openSearch:function(){window.CCX_SEARCH.open();}};
   window.addEventListener('hashchange',function(){renderRoute(false);});
 
@@ -133,13 +151,26 @@
 
   var previewKey=landingContent.hero&&landingContent.hero.preview&&landingContent.hero.preview.assetKey;
   var preview=site.assets&&site.assets[previewKey||'heroPreview'];
-  if(window.COREX_GALLERY){
+  if(window.COREX_GALLERY && document.getElementById('chat-preview')){
     window.COREX_PREVIEW=window.COREX_GALLERY.mount(document.getElementById('chat-preview'),preview,ui.gallery);
   }
   if('IntersectionObserver' in window&&!reduced.matches){
     document.body.classList.add('motion-ready');
     var reveals=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.remove('pending');reveals.unobserve(entry.target);}});},{threshold:.05});
     document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('pending');reveals.observe(el);});
+  }
+  var demo=document.querySelector('[data-play-demo]');
+  if(demo){
+    var image=document.getElementById('demo-image'),poster=image.src;
+    image.referrerPolicy='no-referrer';
+    function play(active){
+      image.src=active?demo.dataset.playDemo:poster;
+      demo.textContent=active?'Stop animation':'Play animation';
+      demo.setAttribute('aria-pressed',String(active));
+    }
+    demo.addEventListener('click',function(){play(demo.getAttribute('aria-pressed')!=='true');});
+    image.addEventListener('error',function(){if(image.src!==poster){play(false);notify('Animation unavailable. Try opening the original GIF.');}});
+    reduced.addEventListener('change',function(e){if(e.matches)play(false);});
   }
   renderRoute(true);
 }());

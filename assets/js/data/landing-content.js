@@ -2,7 +2,7 @@
 window.COREX_LANDING = {
   order: ['hero', 'compatibility', 'features', 'setup', 'docsPromo', 'faq', 'finalCta'],
   header: { nav: [
-    { label: 'Features', href: '#/features', nav: 'features' }, { label: 'Setup', href: '#/setup', nav: 'setup' },
+    { label: 'Features', href: 'features/', nav: 'features' }, { label: 'Setup', href: '#/setup', nav: 'setup' },
     { label: 'Documentation', href: '#/docs/overview', nav: 'docs', docsLink: true },
     { label: 'FAQ', href: '#/docs/reference/faq', nav: 'faq', docsLink: true },
     { label: 'Releases', href: '#/releases', nav: 'releases' }
@@ -10,7 +10,7 @@ window.COREX_LANDING = {
   hero: {
     eyebrow: 'Vanilla crafting, controlled progression', title: [{ text: 'Tool progression,' }, { text: 'kept vanilla.', accent: true }],
     description: 'Guide tools from wood through stone, copper and iron, then branch toward diamond or gold. Add netherite visual skins with an optional inventory-model pack.',
-    actions: [{ label: 'Download on Modrinth', linkKey: 'download', icon: 'arrow', style: 'primary', external: true }, { label: 'Read the setup guide', href: '#/docs/getting-started/installation', icon: 'book', docsLink: true }],
+    actions: [{ label: 'Get CoreToolsX', linkKey: 'download', icon: 'arrow', style: 'primary' }, { label: 'Read the setup guide', href: '#/docs/getting-started/installation', icon: 'book', docsLink: true }],
     platforms: ['Paper 1.21.11+', 'Java 21+'],
     preview: { assetKey: 'heroPreview', ariaLabel: 'CoreToolsX product preview', topLeft: 'CORETOOLSX / PAPER', placeholderLabel: 'PLUGIN PREVIEW', placeholderTitle: 'Tools with a progression path.', placeholderText: 'Use crafting, permissions and safe item metadata.', dimensions: 'PLUGIN LOGO / 512×512', captionLeft: 'CoreToolsX 2026.1.2', captionRight: 'Paper only', tag: 'Optional model pack.' }
   },
@@ -48,6 +48,114 @@ window.COREX_LANDING = {
       { question: 'Can skins be removed?', answer: 'Yes. By default, craft the skinned tool with shears; the shears lose one durability and the tool returns to clean netherite.', link: { label: 'Read skin lifecycle', href: '#/docs/overview/netherite-skins~removal-and-fire' } }
     ]
   },
-  finalCta: { title: ['Build the tool path', 'your server needs.'], description: 'Start with the stable build, then change only the progression, skins and locks you want.', actions: [{ label: 'Download on Modrinth', linkKey: 'download', icon: 'arrow', style: 'primary', external: true }, { label: 'Open configuration', href: '#/docs/paper/config-yml', icon: 'book' }] },
-  footer: { caption: 'Tool progression, kept vanilla.', nav: [{ label: 'Overview', href: '#/docs/overview' }, { label: 'Setup', href: '#/docs/getting-started/installation' }, { label: 'Configuration', href: '#/docs/paper/files' }, { label: 'Issues', linkKey: 'issues', external: true }, { label: 'Modrinth', linkKey: 'modrinth', external: true }], copyright: '© 2026 CoreToolsX · A CoreX plugin by IceWolf23X.', scopeLink: { label: 'Documentation scope', href: '#/docs/reference/source-notes' } }
+  finalCta: { title: ['Build the tool path', 'your server needs.'], description: 'Choose a release on Modrinth, then change only the progression, skins and locks you want.', actions: [{ label: 'Get CoreToolsX', linkKey: 'download', icon: 'arrow', style: 'primary' }, { label: 'Open configuration', href: '#/docs/paper/config-yml', icon: 'book' }] },
+  footer: { caption: 'Tool progression, kept vanilla.', nav: [{ label: 'Overview', href: '#/docs/overview' }, { label: 'Setup', href: '#/docs/getting-started/installation' }, { label: 'Configuration', href: '#/docs/paper/files' }, { label: 'Issues', linkKey: 'issues', external: true }, { label: 'Releases', href: '#/releases' }, { label: 'Modrinth', linkKey: 'modrinth', external: true }], copyright: '© 2026 CoreToolsX · A CoreX plugin by IceWolf23X.', scopeLink: { label: 'Documentation scope', href: '#/docs/reference/source-notes' } }
+};
+
+// Product-specific feature routes, diagrams and media.
+window.COREX_LANDING.showcase = {
+  "source": "https://raw.githubusercontent.com/IceWolf23X/CoreX-Badges/main/gifs/",
+  "charts": "https://icewolf23x.github.io/CoreX-Badges/coretoolsx/",
+  "demo": "CoreToolsX",
+  "width": 960,
+  "height": 360,
+  "alt": "CoreToolsX animated logo and wordmark",
+  "title": "Minecraft tool features",
+  "summary": "Explore tool progression, crafting costs, netherite skins and optional inventory models for your Paper server.",
+  "intro": "Compare the materials needed for a shovel and a pickaxe, then choose how players recognize a skinned tool in a crowded inventory.",
+  "groups": [
+    [
+      "Configure your server",
+      [
+        "Upgrade rules",
+        "paper/tool-upgrades-yml"
+      ],
+      [
+        "Skin settings",
+        "paper/tool-skins-yml"
+      ],
+      [
+        "Permissions",
+        "reference/permission-reference"
+      ]
+    ],
+    [
+      "Verify your setup",
+      [
+        "First validation",
+        "getting-started/first-validation"
+      ],
+      [
+        "Item safety",
+        "overview/item-safety"
+      ],
+      [
+        "Troubleshooting",
+        "reference/troubleshooting-quick-reference"
+      ]
+    ]
+  ],
+  "features": [
+    {
+      "slug": "tool-progression",
+      "title": "Tool upgrade paths",
+      "summary": "Build a crafting path from wood through stone, copper and iron, then let players choose between diamond and gold tools.",
+      "example": "Start with a wooden pickaxe and upgrade it through stone and copper. Once the pickaxe reaches iron, the default path branches. Pick diamond for a later vanilla smithing upgrade or finish with gold.",
+      "integration": "Set the material groups for each route in tool-upgrades.yml. Players can keep using ordinary wooden crafting recipes and vanilla diamond-to-netherite smithing.",
+      "docs": [
+        "overview/progression-and-recipes",
+        "paper/tool-upgrades-yml"
+      ],
+      "related": "recipe-costs",
+      "demo": "tool-progression",
+      "height": 592,
+      "alt": "Pickaxe progression — Stone, Copper, Iron"
+    },
+    {
+      "slug": "recipe-costs",
+      "title": "Tool recipe costs",
+      "summary": "Balance upgrades for swords, pickaxes, axes, shovels, hoes and spears using vanilla costs or custom ingredient counts.",
+      "example": "Under vanilla costs, a shovel or spear needs one ingredient, a sword or hoe needs two, and a pickaxe or axe needs three. Put each ingredient in its own slot alongside the original tool.",
+      "integration": "Use a positive custom count when a route needs a different price. The recipe book helps players find the recipe, while the final craft still depends on the item data and permissions.",
+      "docs": [
+        "overview/progression-and-recipes",
+        "paper/tool-upgrades-yml",
+        "reference/permission-reference"
+      ],
+      "related": "netherite-skins",
+      "demo": "recipe-costs",
+      "height": 592,
+      "alt": "Materials per upgrade — 1 shovel, 2 sword, 3 pickaxe"
+    },
+    {
+      "slug": "netherite-skins",
+      "title": "Netherite tool skins",
+      "summary": "Let players give netherite tools and weapons a wood, stone, copper, iron, gold or diamond finish.",
+      "example": "Apply a gold finish to a clean netherite pickaxe. The default VISUAL_SKIN mode shows a gold pickaxe in the player’s hand and inventory while keeping the netherite tool components.",
+      "integration": "Remove the finish with shears before applying a different one. The default recipe returns the clean tool and takes one point of durability from the shears.",
+      "docs": [
+        "overview/netherite-skins",
+        "paper/tool-skins-yml"
+      ],
+      "related": "inventory-models",
+      "demo": "netherite-skins",
+      "height": 592,
+      "alt": "A removable gold finish — Base, Skinned, Stripped"
+    },
+    {
+      "slug": "inventory-models",
+      "title": "Custom inventory models",
+      "summary": "Show a tool’s netherite tier in the inventory and its cosmetic finish in the hand with the optional REAL_TIER addon.",
+      "example": "A miner carrying a copper-skinned netherite pickaxe can still find the netherite icon in a chest. With REAL_TIER and the addon installed, picking it up and holding it reveals the copper appearance.",
+      "integration": "Check the tool in hand, in the inventory and on the ground with a client that has the addon loaded. Keep VISUAL_SKIN if your players use only vanilla assets.",
+      "docs": [
+        "getting-started/resource-pack-addon",
+        "overview/netherite-skins"
+      ],
+      "related": "tool-progression",
+      "demo": "inventory-models",
+      "height": 592,
+      "alt": "With the model addon — In hand, Inventory, Ground"
+    }
+  ]
 };

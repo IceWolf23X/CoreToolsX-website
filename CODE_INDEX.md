@@ -2,8 +2,8 @@
 
 ## Runtime and content
 
-- `index.html`, `reference.html` — Generic landing/wiki and complete-reference shells.
-- `assets/js/data/site-config.js` — Public CoreToolsX identity, links, logo, optional website-release source and theme.
+- `index.html`, `reference.html` — Generated landing and full-reference entry points.
+- `assets/js/data/site-config.js` — Public CoreToolsX identity, links, logo, Modrinth project and theme.
 - `assets/js/data/landing-content.js` — All landing-page product prose and navigation.
 - `assets/js/data/docs-content.js` — 19-article catalog, groups, navigation targets and raw-config mounts.
 - `assets/content/docs/` — Readable article HTML grouped by overview, getting-started, paper and reference.
@@ -16,7 +16,7 @@
 - `tools/config-sync-map.mjs` — Four-file allowlist for private `IceWolf23X/CoreToolsX-plugin` on `main`.
 - `synced-configs/paper/` — Published LF-normalized defaults; excludes descriptor, runtime data and resource pack.
 - `tools/sync-plugin-configs.mjs`, `build-config-bundle.mjs`, `build-docs-bundle.mjs` — Sync and deterministic offline bundles.
-- `tools/build-releases.mjs`, `prepare-pages.mjs` — Optional public website-release snapshot and allow-listed Pages artifact.
+- `tools/build-releases.mjs`, `prepare-pages.mjs` — Modrinth version snapshot and allow-listed Pages artifact.
 
 ## Automation and tests
 
@@ -40,7 +40,7 @@ Excluded: private plugin source, `plugin.yml`, runtime/player data, separate res
 ## Privacy notice and crawl discovery
 
 - `assets/content/privacy.json` — Editable English website notice, confirmed controller/contact, providers, retention criteria and rights; separate from the plugin documentation catalog.
-- `assets/content/seo.json` — Canonical maintained page inventory: home, full reference and privacy; excludes hash routes and compatibility redirects.
+- `assets/content/seo.json` — Root metadata for home, full reference and privacy. The full reference is excluded from indexing.
 - `assets/js/data/ui-text.js` — Shared `legal` destination/label used by landing, wiki, Releases and full-reference navigation.
 - `privacy.html`, `tools/build-privacy-page.mjs` — Generated static notice readable without JavaScript; uses public site identity/storage settings. `--check` validates freshness.
 - `assets/css/legal.css`, `assets/js/core/legal-page.js` — Scoped legal layout and existing theme preference; no additional network or storage services.
@@ -53,3 +53,6 @@ Excluded: private plugin source, `plugin.yml`, runtime/player data, separate res
 - `tools/build-page-meta.mjs` — Generates static product-specific home/reference title, description and canonical from `assets/content/seo.json` templates and site identity; preserves application shells and supports read-only freshness validation. Pages preflight/workflow include this contract.
 
 - `assets/js/app.js` — Restores the generated homepage title when returning from wiki or Releases, keeping authored initial and rendered metadata consistent.
+
+- `tools/public-pages.mjs` generates public directory indexes and structured metadata from the documentation, feature and release catalogs.
+- `tests/public-pages.test.mjs` checks canonical URLs, sitemap coverage, assets, internal links and fragments.

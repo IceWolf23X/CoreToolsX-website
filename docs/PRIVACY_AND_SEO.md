@@ -22,7 +22,9 @@ A fresh-browser review on 8 October 2026 of all six production websites (home, t
 
 ## Canonical inventory
 
-`assets/content/seo.json` lists real maintained pages. The builders derive absolute HTTPS addresses from `links.official`, produce UTF-8 `sitemap.xml` and maintain its reference in `robots.txt`, preserving unrelated crawler directives. The inventory includes the home page, `reference.html` and `privacy.html`. Existing compatibility pages remain available but are not listed as canonical pages. Hash-routed wiki/Release views and article fragments are not separate sitemap entries. The complete reference contains the documentation. No `lastmod` is fabricated from build time.
+`assets/content/seo.json` declares the root pages. The sitemap builder also generates the documentation hubs, articles, feature index, individual features and releases from their catalogs. The combined reference and old redirect pages have a noindex directive and stay out of the sitemap. The canonical URLs use the HTTPS origin in `links.official`. No build timestamp is published as a modification date.
+
+The current release page reads the Modrinth API and reuses a project-specific cache. Charts load from CoreX-Badges on GitHub Pages and feature animations load from GitHub after an explicit click. The offline documentation uses local data.
 
 `prepare-pages.mjs` rejects stale notice/sitemap outputs before replacing an existing artifact. The optional Pages workflow rebuilds both; repository-root publication also requires committing regenerated output. A sitemap supports discovery but does not guarantee search indexing. No submission to Search Console or IndexNow is performed by these tools.
 

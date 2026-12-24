@@ -10,6 +10,25 @@
     (ui.legal ? '<footer class="container legal-reference-footer"><a data-legal-link href="'+E(ui.legal.href)+'">'+E(ui.legal.label)+'</a></footer>' : '')+
     '<div class="toast" id="toast" role="status" aria-live="polite"></div>';
   document.getElementById('app-root').innerHTML=html;
+  // Standalone article IDs can recur in the combined reference. Keep local
+  // accessibility associations together without changing the source wiki links.
+  document.querySelectorAll('.reference-article').forEach(function(section){
+    var prefix='ref-'+section.dataset.articleId.replaceAll('/','--')+'--';
+    var ids=new Map();
+    section.querySelectorAll('[id]').forEach(function(el){
+      ids.set(el.id,prefix+el.id);
+      el.id=prefix+el.id;
+    });
+    ['aria-labelledby','aria-describedby','aria-controls','for'].forEach(function(attr){
+      section.querySelectorAll('['+attr+']').forEach(function(el){
+        el.setAttribute(attr,el.getAttribute(attr).split(/\s+/).map(function(id){return ids.get(id)||id;}).join(' '));
+      });
+    });
+    section.querySelectorAll('a[href^="#"]').forEach(function(a){
+      var id=a.getAttribute('href').slice(1);
+      if(ids.has(id))a.setAttribute('href','#'+ids.get(id));
+    });
+  });
   window.COREX_CONFIG_VIEW.renderMounts(document.getElementById('reference-main'));
   if(window.COREX_HIGHLIGHT)window.COREX_HIGHLIGHT.render(document.getElementById('reference-main'));
 
@@ -19,5 +38,12 @@
 
   async function copy(text){try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true;}}catch(_){}var ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;left:-10000px';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();return ok;}
   document.addEventListener('click',async function(e){var c=e.target.closest('.copy-code');if(c){var code=c.closest('.code-block').querySelector('code');c.textContent=(await copy(code.textContent))?ui.code.copied:ui.code.select;setTimeout(function(){if(c.isConnected)c.textContent=ui.code.copy;},1500);return;}var ex=e.target.closest('.expand-code');if(ex){var block=ex.closest('.code-block'),open=block.classList.toggle('is-expanded');ex.setAttribute('aria-expanded',String(open));ex.textContent=open?ui.code.collapse:ui.code.expand;}});
+  // The combined reference has no wiki router. Local links open the offline entry point.
+  if(location.protocol==='file:'){
+    document.querySelectorAll('a[href^="#/"]').forEach(function(link){
+      link.setAttribute('href','index.html'+link.getAttribute('href'));
+    });
+  }
+  window.CCX_UTILS.publicLinks(document);
   document.title=site.brand.product+' — Full reference';
 }());

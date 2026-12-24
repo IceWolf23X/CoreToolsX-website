@@ -1,19 +1,15 @@
-# Optional offline fallback only. The browser reads PUBLIC GitHub Releases directly.
-# Put this workflow on the default branch BEFORE publishing a tag containing it.
-name: Refresh GitHub release snapshot
+# Refresh the bundled catalog and its crawlable release page.
+name: Refresh Modrinth release snapshot
 
 on:
   workflow_dispatch:
-  release:
-    types: [published, edited, deleted, unpublished, released, prereleased]
   schedule:
-    # Also captures asset-only edits which may not emit a release event.
     - cron: '17 3 * * *'
   push:
     branches: [main]
     paths:
       - 'assets/js/data/site-config.js'
-      - 'assets/js/core/github-releases.js'
+      - 'assets/js/core/modrinth-releases.js'
       - 'assets/js/core/releases-core.js'
       - 'tools/build-releases.mjs'
       - '.github/workflows/build-releases.yml'
@@ -21,7 +17,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: corex-github-release-snapshot
+  group: corex-modrinth-release-snapshot
   cancel-in-progress: false
 
 jobs:
@@ -49,6 +45,9 @@ jobs:
         # No token is passed to the API client; private or draft data is not exported.
         run: node tools/build-releases.mjs .
 
+      - name: Render the public release page
+        run: node tools/build-sitemap.mjs .
+
       - name: Validate website theme data
         run: node tests/validate-theme.mjs
 
@@ -57,13 +56,13 @@ jobs:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
-          if git diff --quiet -- assets/js/generated/releases.js; then
+          if git diff --quiet -- assets/js/generated/releases.js releases/index.html; then
             echo "Public release snapshot is already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- assets/js/generated/releases.js
-          git commit -m "site: refresh public GitHub release snapshot"
+          git add -- assets/js/generated/releases.js releases/index.html
+          git commit -m "site: refresh public Modrinth release snapshot"
           git pull --rebase origin "$DEFAULT_BRANCH"
           git push origin "HEAD:$DEFAULT_BRANCH"

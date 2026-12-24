@@ -8,17 +8,20 @@ window.COREX_SITE = {
     description: 'CoreToolsX adds configurable vanilla crafting progression and netherite tool skins to Paper servers.'
   },
   links: {
-    download: 'https://modrinth.com/plugin/coretoolsx',
+    download: '#/releases',
     modrinth: 'https://modrinth.com/plugin/coretoolsx',
     github: 'https://github.com/IceWolf23X/CoreToolsX-issues',
     issues: 'https://github.com/IceWolf23X/CoreToolsX-issues/issues',
     official: 'https://wiki-coretoolsx.icewolf23x.dev/'
   },
+  // The public project ID scopes the API and browser cache.
   releases: {
-    provider: 'github', owner: 'IceWolf23X', repository: 'CoreToolsX-website',
-    cacheMinutes: 15, requestTimeoutMs: 10000, maxPages: 10,
-    assetNames: { paper: ['CoreToolsX-*.jar', '*coretoolsx*.jar'], velocity: [] }
+    project: 'cjX62l2Z',
+    slug: 'coretoolsx',
+    cacheMinutes: 15,
+    requestTimeoutMs: 10000
   },
+
   assets: {
     heroPreview: {
       images: [{ src: 'assets/img/coretoolsx-logo.png', alt: 'CoreToolsX plugin logo' }],

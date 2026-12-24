@@ -3,13 +3,14 @@
   "pages": [
     {
       "path": "",
-      "title": "{{product}} | Tool progression for Paper",
-      "description": "{{description}}"
+      "title": "{{product}} | Tool upgrades and skins for Minecraft Paper",
+      "description": "Set up tool progression on Paper with crafting recipes, tier costs and netherite skins. Configure swords, pickaxes, axes, shovels, hoes and spears."
     },
     {
       "path": "reference.html",
       "title": "{{product}} — Full reference",
-      "description": "Complete {{product}} configuration, command, permission and setup reference."
+      "description": "Complete {{product}} configuration, command, permission and setup reference.",
+      "index": false
     },
     {
       "path": "privacy.html"

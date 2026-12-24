@@ -1,4 +1,5 @@
 /** Generate initial HTML search metadata from editable public site data, preserving the application shell. */
+import { social } from './public-pages.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -15,7 +16,7 @@ export async function buildPageMeta(root, {check = false} = {}) {
   const context = vm.createContext({window:{}});
   vm.runInContext(await fs.readFile(path.join(root, 'assets/js/data/site-config.js'), 'utf8'), context, {timeout:1000});
   const site = context.window.COREX_SITE;
-  const official = new URL(site.links.official);
+  const official = new URL((site.previewUrl || site.links.official));
   if (official.protocol !== 'https:' || official.username || official.password || official.search || official.hash || !official.pathname.endsWith('/')) throw new Error('Invalid metadata website URL.');
   const config = JSON.parse(await fs.readFile(path.join(root, 'assets/content/seo.json'), 'utf8'));
   if (config.schemaVersion !== 1 || !Array.isArray(config.pages)) throw new Error('Missing public SEO page inventory.');
@@ -43,7 +44,12 @@ export async function buildPageMeta(root, {check = false} = {}) {
     html = html.replace(/<meta\b[^>]*\bname\s*=\s*(["'])description\1[^>]*>\n?/gi, '');
     html = html.replace(/<link\b[^>]*\brel\s*=\s*(["'])canonical\1[^>]*>\n?/gi, '');
     html = html.replace(/<html\b([^>]*)>/i, (tag, attributes) => attributes.includes('data-static-meta') ? tag : '<html' + attributes + ' data-static-meta>');
-    const block = '<!-- COREX_SEO_START -->\n<title>' + resolve(page.title) + '</title>\n<meta name="description" content="' + resolve(page.description) + '">\n<link rel="canonical" href="' + escapeHTML(new URL(page.path, official).href) + '">\n<!-- COREX_SEO_END -->\n';
+    const block = '<!-- COREX_SEO_START -->\n<title>' + resolve(page.title) + '</title>\n<meta name="description" content="' + resolve(page.description) + '">\n<link rel="canonical" href="' + escapeHTML(new URL(page.path, official).href) + '">\n' +
+      (site.previewUrl || page.index===false?'<meta name="robots" content="noindex,follow">\n':'') +
+      social(resolve(page.title),resolve(page.description),escapeHTML(new URL(page.path,official).href),escapeHTML(new URL(site.brand.logo,official).href),
+        page.path?{'@type':'CollectionPage',name:site.brand.product+' reference',url:new URL(page.path,official).href}:
+        {'@type':'SoftwareApplication',name:site.brand.product,url:official.href,description:site.brand.description,applicationCategory:'GameApplication'}) +
+      '<!-- COREX_SEO_END -->\n';
     html = html.replace(/<\/head>/i, block + '</head>').replace(/\n/g, newline);
     if (check && html !== previous) throw new Error('Page metadata is stale; run node tools/build-page-meta.mjs .');
     outputs.push({file, html, previous});

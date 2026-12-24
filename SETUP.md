@@ -6,6 +6,9 @@ Edit public identity in `assets/js/data/site-config.js`, landing prose in `landi
 
 ```powershell
 node tools/build-docs-bundle.mjs .
+node tools/build-page-meta.mjs .
+node tools/build-privacy-page.mjs .
+node tools/build-sitemap.mjs .
 node tools/build-docs-bundle.mjs . --check
 node --test
 node tests/validate-theme.mjs
@@ -36,6 +39,27 @@ Pages Actions additionally requires `COREX_PAGES_ENABLED=true`. Enabling, pushin
 
 `node tools/prepare-pages.mjs .` builds ignored `_site/` from an allowlist. Verify CNAME, routes, assets, defaults and absence of secrets before publication.
 
-## Privacy and sitemap
+## Downloads and releases
 
-See [Privacy and crawl-discovery maintenance](docs/PRIVACY_AND_SEO.md) for editable notice content, controller/contact, canonical page inventory and required generation checks.
+The public Modrinth API requires no key. The browser reuses a valid catalog for 15 minutes. A failed or empty refresh keeps the last valid data. Without a local cache the page starts from the bundled snapshot.
+
+The daily release workflow updates the snapshot and static release page together. To refresh them manually, run both commands from the website root.
+
+```powershell
+node tools/build-releases.mjs .
+node tools/build-sitemap.mjs .
+```
+
+## Privacy and search indexing
+
+Edit `assets/content/privacy.json` for the controller, providers and storage notice. Update `assets/content/seo.json` for the homepage and reference metadata. The catalog in `assets/js/data/docs-content.js` supplies article names, summaries and stable routes. Use `assets/js/data/landing-content.js` for feature pages.
+
+Run the build commands above after edits. Include regenerated HTML under `docs/`, `features/`, `releases/` and the repository root in a branch-based deployment. Keep the product domain in `CNAME` aligned with `links.official`. Check canonical URLs, the sitemap directive in `robots.txt` and a nested article URL served over HTTP. The standalone `reference.html` entry remains available with `noindex,follow`.
+
+```powershell
+node tests/validate-theme.mjs
+node --test
+node tools/prepare-pages.mjs .
+```
+
+The public artifact goes to `_site/`. Review it before publishing.
