@@ -199,8 +199,30 @@
     root.querySelectorAll('[data-chart]').forEach(function(img){
       var panel=img.closest('.chart-panel'),box=img.parentElement,button=panel.querySelector('button');
       var hint=panel.querySelector('.chart-help');
-      img.addEventListener('load',function(){button.hidden=false;});
-      img.addEventListener('error',function(){img.hidden=true;button.hidden=true;});
+      var legacy=img.dataset.chart,link=panel.querySelector('.chart-actions a');
+      var currentTheme;
+      function showChart(url){
+        img.hidden=false;
+        img.style.visibility='hidden';
+        link.href=url;
+        img.src=url;
+      }
+      function syncChart(){
+        var theme=document.documentElement.dataset.theme==='dark'?'dark':'light';
+        if(theme===currentTheme)return;
+        currentTheme=theme;
+        showChart(legacy.replace('/CoreX-Badges/','/CoreX-Badges/'+theme+'/'));
+      }
+      img.addEventListener('load',function(){
+        img.style.visibility='';
+        button.hidden=false;
+      });
+      img.addEventListener('error',function(){
+        if(img.getAttribute('src')!==legacy){showChart(legacy);return;}
+        img.hidden=true;
+        button.hidden=true;
+        hint.hidden=true;
+      });
       button.addEventListener('click',function(){
         var open=box.classList.toggle('enlarged');
         button.textContent=open?'Fit chart':'Enlarge';
@@ -209,7 +231,10 @@
         box.tabIndex=open?0:-1;
         if(open){box.focus({preventScroll:true});box.scrollTo({left:box.scrollWidth,behavior:'instant'});}
       });
-      img.src=img.dataset.chart;
+      syncChart();
+      new MutationObserver(syncChart).observe(document.documentElement,{
+        attributes:true,attributeFilter:['data-theme']
+      });
     });
   }else{
     root.querySelectorAll('[data-chart]').forEach(function(img){img.closest('section').hidden=true;});
